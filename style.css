@@ -1,0 +1,1475 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    font-weight: bold;
+    font-size: larger;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --white-clr: #fff;
+    --black-clr: #000;
+    --light-black-clr: #333;
+    --primary-clr: #e6303d;
+    --secondary-clr: #eee;
+    --tag-cle: #7cc576;
+}
+
+/* Basic Styling */
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+
+}
+
+a:hover {
+    color: var(--primary-clr);
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform .3s ease-in-out;
+}
+
+.flex {
+    display: flex;
+    align-items: center;
+}
+
+.container {
+    max-width: 85%;
+    margin: auto;
+}
+
+section {
+    padding-top: 4rem;
+}
+
+.wrap {
+    flex-wrap: wrap;
+}
+
+.secondary-bg {
+    background: var(--secondary-clr);
+    padding-block: 2.2rem;
+}
+
+/* Navbar Styling */
+
+header {
+    background-position: fixed;
+    background-color: var(--white-clr);
+    top: 0%;
+    left: 0%;
+    right: 0%;
+    z-index: 99;
+    box-shadow:
+        0px 5px 14.25px .75px rgba(36, 11, 12, 0.5);
+}
+
+/* TOAST NOTIFICATION */
+#toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #333;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    z-index: 9999;
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#toast.success {
+    background: #28a745;
+}
+
+#toast.error {
+    background: #e6303d;
+}
+
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--promary-clr);
+
+}
+
+.link {
+    font-size: .95rem;
+    color: var(--light-black-clr);
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.nav-icons {
+    font-size: .9rem;
+    color: var(--light-black-clr);
+    background: var(--secondary-clr);
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+    margin-left: 2.5rem;
+
+}
+
+span,
+.link-active,
+.link:hover {
+    color: var(--primary-clr);
+}
+
+.navbar {
+    height: 12vh;
+    justify-content: space-between;
+}
+
+.navlist {
+    gap: 2.5rem;
+}
+
+
+
+.hamburger {
+    font-size: 1.7rem;
+    color: var(--primary-clr);
+    display: none;
+}
+
+/* Sction Styling */
+
+.hero {
+    height: 115vh;
+    background-image: url(images/hero-image.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.hero-content {
+    height: 100%;
+    justify-content: flex-end;
+}
+
+h3 {
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 3.7rem;
+}
+
+h1 {
+    font-size: 4rem;
+    font-weight: 600;
+    line-height: 4rem;
+}
+
+h4 {
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+
+button {
+    font-weight: 400;
+    font-size: .9rem;
+    padding: .8rem 2.2rem;
+    text-transform: uppercase;
+    color: var(--white-clr);
+    border: none;
+    background: var(--primary-clr);
+    transition: all .3s ease-in-out;
+}
+
+button:hover {
+    background: var(--black-clr);
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 4rem;
+    text-align: center;
+    color: var(--light-black-clr);
+}
+
+
+.ninja {
+    background: var(--primary-clr);
+    width: 100px;
+    height: 2.5px;
+    margin: auto;
+
+}
+
+.card-container {
+    justify-content: center;
+    margin-top: 4rem;
+    text-align: center;
+}
+
+
+.card {
+    border-right: 1px solid #efefef;
+    flex: 1;
+    padding-block: 3.1rem;
+    margin-bottom: 2rem;
+    transition: .3s ease-in-out;
+    position: relative;
+}
+
+.card:hover {
+    box-shadow:
+        0px 5px 19px 1px rgba(36, 11, 12, 0.15);
+    z-index: 3;
+}
+
+.card-content {
+    padding: 0 3rem;
+}
+
+.title {
+    font-size: 1rem;
+    color: var(--light-black-clr);
+    line-height: 1.7rem;
+    font-weight: 500;
+}
+
+del {
+    color: #c5c5c5;
+    font-size: 1.1rem;
+}
+
+.amount {
+
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.add-to-cart {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    transform: translate(10px);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.card:hover .add-to-cart {
+    transform: translate(0);
+    opacity: 1;
+    visibility: visible;
+    transition: all .3s ease-in-out;
+}
+
+.sale::before,
+.new::before {
+    content: 'SALE';
+    position: absolute;
+    top: 20px;
+    left: 10px;
+    padding: .2rem 1.3rem;
+    color: var(--white-clr);
+    font-weight: 400;
+    font-size: .8rem;
+}
+
+.sale::before {
+    content: 'SALE';
+    background: var(--primary-clr);
+
+}
+
+.new::before {
+    content: 'NEW';
+    background: var(--tag-cle);
+}
+
+.sale-container {
+    padding-block: 5rem;
+    text-align: center;
+    background-image: url(images/sale-image.jpg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.sale-container h3 {
+    font-weight: 200;
+    font-size: 1.56rem;
+    line-height: 1.5rem;
+}
+
+.sale-container h1 {
+    font-size: 3.2rem;
+    font-weight: 500;
+    line-height: 4.7rem;
+}
+
+.sale-container .ninja {
+    width: 15%;
+    background: #6e6e6e
+}
+
+.sale-container h4 {
+    font-size: 1.2rem;
+    color: #6e6e6e;
+    line-height: 3.5rem;
+}
+
+.box {
+    flex: 1;
+    text-align: center;
+    margin-block: 1rem;
+    flex-basis: 200px;
+}
+
+.box .fa-solid {
+    font-size: 1.5rem;
+    color: var(--primary-clr);
+}
+
+.box .des {
+    font-size: .75rem;
+    font-weight: 400;
+    color: #6e6e6e;
+    margin-top: auto;
+}
+
+h5 a {
+    font-size: 1.1rem;
+    color: var(--light-black-clr);
+    font-weight: 500;
+    line-height: 2rem;
+}
+
+.kids {
+    text-align: center;
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+.blog-container {
+    margin-top: 3rem;
+    gap: 2rem;
+}
+
+.blog-box {
+    flex: 1;
+}
+
+.blog-box::before {
+    content: '';
+    background: rgba(0, 0, 0, .8);
+    width: 0;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    transition: all .3s ease-in-out;
+
+}
+
+.blog-box:hover::before {
+    width: 100%;
+}
+
+
+
+.blog-content {
+    position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+    z-index: 4;
+    opacity: 0;
+    visibility: hidden;
+    transition: all .3s ease-in-out;
+}
+
+
+.blog-content * {
+    color: var(--light-black-clr)
+}
+
+.blog-box:hover .blog-content {
+    opacity: 1;
+    visibility: visible;
+}
+
+form {
+    gap: 3rem;
+}
+
+form h3 {
+    font-size: 1.4rem;
+}
+
+.input-container {
+    flex: 1;
+    align-items: stretch;
+}
+
+#email {
+    flex: 1;
+    border: none;
+    font-size: 1rem;
+    padding-left: 1.1rem;
+}
+
+#email:focus {
+    outline: none;
+}
+
+/* Completely hide hamburger menu */
+.hamburger {
+    display: none !important;
+}
+
+/* Make sure nav stays visible on mobile */
+@media (max-width: 768px) {
+
+    .navlist,
+    .nav-menu {
+        display: flex !important;
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        background: transparent !important;
+        flex-direction: row !important;
+        justify-content: flex-end !important;
+        padding: 0 !important;
+    }
+
+    .navlist li,
+    .nav-menu li {
+        margin: 0 10px !important;
+    }
+
+    .navlist .link,
+    .nav-menu .link {
+        color: var(--light-black-clr) !important;
+        font-size: 0.9rem !important;
+        border: none !important;
+        padding: 5px !important;
+    }
+
+    /* Make icons smaller but keep them */
+    .nav-icons {
+        gap: 10px !important;
+    }
+
+    .nav-icons a {
+        font-size: 14px !important;
+        width: 35px !important;
+        height: 35px !important;
+    }
+}
+
+/* FOOTER HERE */
+
+.footer-container {
+    margin-bottom: 3rem;
+}
+
+.footer-list {
+    flex: 1;
+    padding-block: 1rem;
+    flex-basis: 200px;
+}
+
+.footer-link {
+    font-size: .9rem;
+    color: var(--light-black-clr);
+    text-transform: capitalize;
+    font-weight: 500;
+    line-height: 2.25rem;
+}
+
+.footer-logo {
+    margin-bottom: 1rem;
+}
+
+.detail {
+    font-size: .95rem;
+    color: #6e6e6e;
+    line-height: 1.75rem;
+}
+
+.footer-bottom {
+    padding-block: .85rem;
+    text-align: center;
+    color: #6e6e6e;
+    border-top: .065rem solid #ebebeb;
+    font-size: .9rem;
+}
+
+
+
+.cart-icon {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #e6303d;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+
+/* MOBILE MENU STYLES */
+.hamburger {
+    font-size: 1.7rem;
+    color: var(--primary-clr);
+    display: none;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.navlist {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+/* ========== MOBILE MENU FIX ========== */
+.hamburger {
+    display: none;
+    font-size: 1.8rem;
+    color: var(--primary-clr);
+    cursor: pointer;
+    z-index: 1000;
+    padding: 10px;
+}
+
+.navlist {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    transition: all 0.3s ease;
+}
+
+/* Mobile styles - UPDATED */
+@media screen and (max-width: 768px) {
+    .hamburger {
+        display: block;
+        order: 2;
+    }
+
+    .navbar {
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .navlist {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        padding: 2rem;
+        z-index: 999;
+        transition: left 0.4s ease;
+    }
+
+    .navlist.active {
+        left: 0;
+    }
+
+    .navlist li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navlist .link {
+        color: white !important;
+        font-size: 1.2rem;
+        padding: 15px;
+        display: block;
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .navlist .link:hover {
+        color: var(--primary-clr) !important;
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-icon {
+        flex-direction: row;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .nav-icons {
+        margin-left: 0 !important;
+        background: rgba(255, 255, 255, 0.1);
+        color: white !important;
+    }
+
+    /* Close button style when menu is open */
+    .hamburger.active i {
+        color: white;
+        position: relative;
+        z-index: 1001;
+    }
+
+    /* Prevent body scroll when menu is open */
+    body.menu-open {
+        overflow: hidden;
+    }
+}
+
+/* Mobile styles */
+@media screen and (max-width: 700px) {
+    .hamburger {
+        display: block;
+        order: 2;
+        /* Makes it appear on the right */
+    }
+
+    .navlist {
+        position: fixed;
+        top: 12vh;
+        /* Below navbar */
+        left: 0;
+        width: 100%;
+        background: var(--black-clr);
+        padding: 2rem;
+        flex-direction: column;
+        align-items: flex-start;
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        z-index: 100;
+        gap: 1.5rem;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+    }
+
+    .navlist-active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .navlist .link {
+        color: var(--white-clr) !important;
+        font-size: 1.1rem;
+        padding: 10px 0;
+        display: block;
+        width: 100%;
+    }
+
+    /* Force show all navigation elements */
+    .nav-icon,
+    .nav-icons,
+    .nav-icons a,
+    .cart-icon,
+    .cart-badge {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .navlist .link:hover {
+        color: var(--primary-clr) !important;
+    }
+
+    .nav-icon {
+        margin-top: 1rem;
+        justify-content: flex-start;
+        gap: 1rem;
+    }
+
+    .nav-icons {
+        margin-left: 0 !important;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .container {
+        max-width: 95%;
+    }
+}
+
+/* Floating Cart Button */
+.cart-fab {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #e6303d;
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(230, 48, 61, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fab-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: white;
+    color: #e6303d;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .cart-fab {
+        display: flex;
+    }
+}
+
+/* Simple Floating Cart */
+.cart-fab {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #e6303d;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.fab-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: white;
+    color: red;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hide on desktop if you want */
+@media (min-width: 769px) {
+    .cart-fab {
+        display: none;
+    }
+}
+
+/* Mobile Cart Button */
+.mobile-cart-btn {
+    display: none;
+    /* Hidden by default */
+}
+
+.mobile-cart-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #e6303d;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.mobile-cart-link i {
+    font-size: 16px;
+}
+
+.mobile-cart-count {
+    background: white;
+    color: #e6303d;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Show only on mobile */
+@media (max-width: 768px) {
+    .mobile-cart-btn {
+        display: block;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+    }
+
+    /* Optional: Add shadow for visibility */
+    .mobile-cart-link {
+        box-shadow: 0 4px 12px rgba(230, 48, 61, 0.3);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Ensure icons show on mobile */
+@media (max-width: 768px) {
+
+    /* Make sure nav icons are visible */
+    .nav-icon,
+    .nav-icons-container {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    /* Ensure icon links are visible */
+    .nav-icons,
+    .nav-icon-link {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    /* Make icons smaller on mobile */
+    .nav-icons a,
+    .nav-icon-link {
+        width: 35px !important;
+        height: 35px !important;
+        font-size: 14px !important;
+        min-width: 35px !important;
+        min-height: 35px !important;
+    }
+
+    /* Ensure cart icon shows */
+    .cart-icon {
+        display: inline-flex !important;
+        position: relative !important;
+    }
+
+    /* Ensure cart badge shows */
+    .cart-badge,
+    .cart-count {
+        display: flex !important;
+        visibility: visible !important;
+    }
+
+    /* Make sure navigation stays in one line */
+    .navlist,
+    .nav-menu {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+    }
+
+    /* Reduce gap between items */
+    .navlist li,
+    .nav-menu li {
+        margin: 0 5px !important;
+    }
+
+    /* Make text smaller */
+    .link,
+    .nav-link {
+        font-size: 0.8rem !important;
+        padding: 5px !important;
+    }
+}
+
+/* For very small screens */
+@media (max-width: 480px) {
+
+    .nav-icons a,
+    .nav-icon-link {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 12px !important;
+    }
+
+    /* Even smaller text */
+    .link,
+    .nav-link {
+        font-size: 0.75rem !important;
+    }
+}
+
+
+
+
+
+/* ========== MOBILE MENU FIX ========== */
+.hamburger {
+    display: none;
+    font-size: 1.8rem;
+    color: var(--primary-clr);
+    cursor: pointer;
+    z-index: 1000;
+    padding: 10px;
+}
+
+.navlist {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    transition: all 0.3s ease;
+}
+
+/* Mobile styles - UPDATED */
+@media screen and (max-width: 768px) {
+    .hamburger {
+        display: block;
+        order: 2;
+    }
+
+    .navbar {
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .navlist {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        padding: 2rem;
+        z-index: 999;
+        transition: left 0.4s ease;
+    }
+
+    .navlist.active {
+        left: 0;
+    }
+
+    .navlist li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navlist .link {
+        color: white !important;
+        font-size: 1.2rem;
+        padding: 15px;
+        display: block;
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .navlist .link:hover {
+        color: var(--primary-clr) !important;
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-icon {
+        flex-direction: row;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .nav-icons {
+        margin-left: 0 !important;
+        background: rgba(255, 255, 255, 0.1);
+        color: white !important;
+    }
+
+    /* Close button style when menu is open */
+    .hamburger.active i {
+        color: white;
+        position: relative;
+        z-index: 1001;
+    }
+
+    /* Prevent body scroll when menu is open */
+    body.menu-open {
+        overflow: hidden;
+    }
+}
+
+/* Make icons smaller on mobile */
+@media (max-width: 768px) {
+    .nav-icons a {
+        font-size: 16px !important;
+        /* Smaller icons */
+    }
+
+    .nav-icons {
+        gap: 12px !important;
+        /* Less space between icons */
+    }
+
+    .nav-icons a {
+        width: 35px !important;
+        /* Smaller circle */
+        height: 35px !important;
+        /* Smaller circle */
+        line-height: 35px !important;
+        /* Center vertically */
+    }
+
+    /* Make cart badge smaller */
+    .cart-badge {
+        width: 16px !important;
+        height: 16px !important;
+        font-size: 10px !important;
+        top: -6px !important;
+        right: -6px !important;
+    }
+}
+
+/* For very small phones */
+@media (max-width: 480px) {
+    .nav-icons a {
+        font-size: 14px !important;
+    }
+
+    .nav-icons {
+        gap: 10px !important;
+    }
+
+    .nav-icons a {
+        width: 32px !important;
+        height: 32px !important;
+        line-height: 32px !important;
+    }
+}
+
+/* For the simple navbar solution */
+@media (max-width: 768px) {
+    .nav-icons a {
+        font-size: 16px;
+    }
+
+    .nav-icons {
+        gap: 12px;
+    }
+
+    .cart-count {
+        width: 16px;
+        height: 16px;
+        font-size: 10px;
+        top: -6px;
+        right: -6px;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .navlist {
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 0%;
+        left: 0%;
+        width: 100%;
+        background: var(--black-clr);
+        padding: 2rem;
+        transform: translateY(-100%);
+    }
+
+    .navlist-active {
+        transform: translateY(20%);
+    }
+
+    .navlist .link {
+        color: var(--white-clr);
+
+    }
+
+    .nav-icons a {
+        color: var(--primary-clr);
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .container {
+        max-width: 95%;
+    }
+
+    .hero {
+        height: 60vh;
+    }
+
+    h3 {
+        font-size: 1.3rem;
+        line-height: 1.3rem;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        line-height: 4rem;
+    }
+
+    h4 {
+        font-size: 1.1rem;
+        line-height: 2rem;
+    }
+}
+
+/* EMERGENCY: Make sure icons show */
+.nav-icons,
+.nav-icon-link,
+.fa-solid,
+.fas,
+.fa-search,
+.fa-user,
+.fa-shopping-bag {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #333 !important;
+    font-size: 16px !important;
+}
+
+/* Mobile fix */
+@media (max-width: 768px) {
+
+    .nav-icons,
+    .nav-icon-link {
+        background: #f5f5f5 !important;
+        border-radius: 50% !important;
+        width: 40px !important;
+        height: 40px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 5px !important;
+    }
+}
+
+/* ===========================================
+   FORCE SHOW ICONS ON MOBILE - GUARANTEED WORK
+   =========================================== */
+
+/* 1. First, make sure ALL icons are visible by default */
+.nav-icon,
+.nav-icons,
+.nav-icons a,
+.nav-icon-link,
+.cart-icon,
+.fa-solid,
+.fas,
+.fa-search,
+.fa-user,
+.fa-shopping-bag,
+.fa-magnifying-glass,
+[class*="fa-"] {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* 2. Fix for mobile screens */
+@media screen and (max-width: 768px) {
+
+    /* Force the navbar to show everything */
+    .navbar {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow: visible !important;
+        justify-content: space-between !important;
+    }
+
+    /* Force the navlist to show */
+    .navlist {
+        display: flex !important;
+        flex-direction: row !important;
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 10px !important;
+        align-items: center !important;
+    }
+
+    /* Force all list items to show */
+    .navlist li {
+        display: inline-block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Make sure the nav-icon container shows */
+    .nav-icon.flex {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 8px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Make sure icon links show */
+    .nav-icons,
+    .nav-icon-link {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        background: #eee !important;
+        border-radius: 50% !important;
+        margin: 0 !important;
+    }
+
+    /* Make icons visible */
+    .nav-icons i,
+    .nav-icon-link i {
+        font-size: 14px !important;
+        color: #333 !important;
+        display: inline-block !important;
+    }
+
+    /* Make cart icon work */
+    .cart-icon {
+        position: relative !important;
+        display: flex !important;
+    }
+
+    /* Make cart badge visible */
+    .cart-badge {
+        position: absolute !important;
+        top: -5px !important;
+        right: -5px !important;
+        background: #e6303d !important;
+        color: white !important;
+        border-radius: 50% !important;
+        width: 16px !important;
+        height: 16px !important;
+        font-size: 10px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    /* Make text links smaller */
+    .link {
+        font-size: 12px !important;
+        padding: 6px 8px !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* 3. For very small phones */
+@media screen and (max-width: 480px) {
+    .navlist {
+        gap: 5px !important;
+    }
+
+    .nav-icons,
+    .nav-icon-link {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
+    }
+
+    .nav-icons i,
+    .nav-icon-link i {
+        font-size: 12px !important;
+    }
+
+    .link {
+        font-size: 11px !important;
+        padding: 4px 6px !important;
+    }
+}
+
+/* 4. EMERGENCY OVERRIDE - This will definitely work */
+.navbar * {
+    visibility: visible !important;
+}
+
+.navlist * {
+    display: inline-block !important;
+    visibility: visible !important;
+}
+
+i.fa-solid,
+i.fas {
+    display: inline-block !important;
+    font-size: 14px !important;
+    color: #333 !important;
+}
+
+
+
+/* Floating Cart - SIMPLE & WORKING */
+.floating-cart {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #e6303d;
+    color: white;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(230, 48, 61, 0.5);
+    z-index: 9999;
+    border: none;
+}
+
+.cart-number {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: white;
+    color: #e6303d;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Show only on mobile */
+@media (min-width: 769px) {
+    .floating-cart {
+        display: none;
+    }
+}
+
+/* Show on mobile */
+@media (max-width: 768px) {
+    .floating-cart {
+        display: flex;
+    }
+}

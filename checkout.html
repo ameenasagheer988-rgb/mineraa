@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | MINERA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f4f4;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* TOAST NOTIFICATION */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #333;
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 6px;
+            font-size: 14px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            z-index: 9999;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #toast.success {
+            background: #28a745;
+        }
+
+        #toast.error {
+            background: #e6303d;
+        }
+
+        .checkout-container {
+            max-width: 900px;
+            width: 100%;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, .subtitle {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .subtitle {
+            color: #666;
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .box {
+            border: 1px solid #eee;
+            padding: 1.5rem;
+            border-radius: 6px;
+        }
+
+        h3 {
+            margin-bottom: 1rem;
+            color: #e6303d;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #e6303d;
+        }
+
+        .order-summary p {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.7rem 0;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-items {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+
+        .total {
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-top: 2px solid #ddd;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 1.5rem;
+            background: #e6303d;
+            border: none;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #000;
+        }
+
+        @media (max-width: 700px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkout-container {
+                padding: 1rem;
+            }
+            
+            body {
+                padding: 10px;
+            }
+        }
+
+        .payment-method {
+            margin-top: 15px;
+        }
+
+        .payment-method label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        .payment-method input[type="radio"] {
+            width: auto;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="toast"></div>
+
+    <div class="checkout-container">
+        <h1>MINERA Checkout</h1>
+        <p class="subtitle">Make Sure To Fill All Details</p>
+
+        <div class="checkout-grid">
+            <!-- Billing Details -->
+            <div class="box">
+                <h3>Billing Details</h3>
+                <label>Full Name *</label>
+                <input type="text" id="name" placeholder="John Doe" required>
+
+                <label>Email Address *</label>
+                <input type="email" id="email" placeholder="example@email.com" required>
+
+                <label>Phone Number *</label>
+                <input type="text" id="phone" placeholder="+92 300 1234567" required>
+
+                <label>Delivery Address *</label>
+                <input type="text" id="address" placeholder="Street, City, Area" required>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="box order-summary">
+                <h3>Your Order</h3>
+                <div class="order-items" id="orderItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                
+                <p><span>Subtotal</span><span id="subtotal">Rs 0</span></p>
+                <p><span>Shipping</span><span>Rs 250</span></p>
+                <hr>
+                <p class="total"><span>Total Amount</span><span id="totalAmount">Rs 0</span></p>
+
+                <h3>Payment Method</h3>
+                <div class="payment-method">
+                    <label>
+                        <input type="radio" name="payment" value="cod" checked> 
+                        Cash on Delivery
+                    </label>
+                </div>
+
+                <button id="placeOrder">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load cart items and calculate total
+        function loadOrderSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const orderItems = document.getElementById('orderItems');
+            const subtotalEl = document.getElementById('subtotal');
+            const totalAmountEl = document.getElementById('totalAmount');
+            
+            orderItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                orderItems.innerHTML = '<p style="text-align:center; color:#666;">Your cart is empty</p>';
+                subtotalEl.textContent = 'Rs 0';
+                totalAmountEl.textContent = 'Rs 0';
+                return;
+            }
+            
+            let subtotal = 0;
+            
+            cart.forEach(item => {
+                subtotal += item.price * (item.qty || 1);
+                
+                const itemDiv = document.createElement('div');
+                itemDiv.style.cssText = 'display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0;';
+                itemDiv.innerHTML = `
+                    <span>${item.name} × ${item.qty || 1}</span>
+                    <span>Rs ${item.price * (item.qty || 1)}</span>
+                `;
+                orderItems.appendChild(itemDiv);
+            });
+            
+            const shipping = 250;
+            const total = subtotal + shipping;
+            
+            subtotalEl.textContent = 'Rs ' + subtotal;
+            totalAmountEl.textContent = 'Rs ' + total;
+        }
+        
+        // Place Order Function
+        function placeOrder() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Validation
+            if (!name || !email || !phone || !address) {
+                showToast('Please fill all billing details', 'error');
+                return;
+            }
+            
+            if (cart.length === 0) {
+                showToast('Your cart is empty!', 'error');
+                return;
+            }
+            
+            // Email validation
+            if (!email.includes('@') || !email.includes('.')) {
+                showToast('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            // Phone validation (basic)
+            if (phone.length < 7) {
+                showToast('Please enter a valid phone number', 'error');
+                return;
+            }
+            
+            // Calculate total
+            let subtotal = 0;
+            cart.forEach(item => {
+                subtotal += item.price * (item.qty || 1);
+            });
+            const total = subtotal + 250;
+            
+            // Generate order ID
+            const orderId = 'ORD' + Date.now().toString().slice(-6);
+            
+            // Create order object
+            const newOrder = {
+                id: orderId,
+                customer: name,
+                email: email,
+                phone: phone,
+                address: address,
+                date: new Date().toLocaleString(),
+                amount: total,
+                status: 'pending',
+                items: cart
+            };
+            
+            // Get existing orders
+            let allOrders = JSON.parse(localStorage.getItem('mineraOrders')) || [];
+            
+            // Add new order
+            allOrders.unshift(newOrder);
+            
+            // Save to localStorage
+            localStorage.setItem('mineraOrders', JSON.stringify(allOrders));
+            
+            // Clear cart
+            localStorage.removeItem('cart');
+            
+            // Show success message
+            showToast('Order placed successfully! Redirecting...', 'success');
+            
+            // Redirect after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'success.html';
+            }, 2000);
+        }
+        
+        // Toast notification function
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `show ${type}`;
+            
+            setTimeout(() => {
+                toast.className = toast.className.replace('show', '');
+            }, 3000);
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load order summary
+            loadOrderSummary();
+            
+            // Add event listener to place order button
+            document.getElementById('placeOrder').addEventListener('click', placeOrder);
+            
+            // Enter key to submit
+            document.getElementById('address').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    placeOrder();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
